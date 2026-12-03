@@ -1,0 +1,1029 @@
+/* ==========================================================
+   Liquid Glass – tema per Super Productivity
+   Stile ispirato a iOS 26: superfici traslucide, blur,
+   bordi luminosi, riflessi e angoli molto arrotondati.
+   Funziona su desktop (Electron) e Android (WebView).
+   ========================================================== */
+
+:root {
+  --lg-radius-lg: 24px;
+  --lg-radius-md: 18px;
+  --lg-radius-sm: 12px;
+  --lg-blur: 22px;
+  --lg-saturate: 180%;
+  --lg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Palette chiara ---------- */
+body.isLightTheme,
+body:not(.isDarkTheme) {
+  --lg-bg-1: #cfe4ff;
+  --lg-bg-2: #f1d9ff;
+  --lg-bg-3: #ffe3d1;
+  --lg-glass: rgba(255, 255, 255, 0.45);
+  --lg-glass-strong: rgba(255, 255, 255, 0.65);
+  --lg-glass-hover: rgba(255, 255, 255, 0.72);
+  --lg-border: rgba(255, 255, 255, 0.75);
+  --lg-border-dim: rgba(255, 255, 255, 0.35);
+  --lg-highlight: rgba(255, 255, 255, 0.95);
+  --lg-shadow: 0 8px 32px rgba(40, 60, 110, 0.18);
+  --lg-text: rgba(20, 24, 38, 0.92);
+  --lg-text-dim: rgba(20, 24, 38, 0.6);
+  --lg-accent: #0a84ff;
+}
+
+/* ---------- Palette scura ---------- */
+body.isDarkTheme {
+  --lg-bg-1: #0b1530;
+  --lg-bg-2: #2a1448;
+  --lg-bg-3: #12283a;
+  --lg-glass: rgba(255, 255, 255, 0.08);
+  --lg-glass-strong: rgba(255, 255, 255, 0.14);
+  --lg-glass-hover: rgba(255, 255, 255, 0.2);
+  --lg-border: rgba(255, 255, 255, 0.28);
+  --lg-border-dim: rgba(255, 255, 255, 0.1);
+  --lg-highlight: rgba(255, 255, 255, 0.45);
+  --lg-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --lg-text: rgba(255, 255, 255, 0.94);
+  --lg-text-dim: rgba(255, 255, 255, 0.62);
+  --lg-accent: #409cff;
+}
+
+/* ---------- Sfondo con "macchie" di colore dietro il vetro ---------- */
+
+/* per avere la schermata di accesso originale
+body {
+  background-color: var(--lg-bg-1) !important;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(10, 132, 255, 0.55) 0, transparent 40%),
+    radial-gradient(circle at 85% 15%, rgba(191, 90, 242, 0.45) 0, transparent 38%),
+    radial-gradient(circle at 70% 85%, rgba(255, 159, 10, 0.35) 0, transparent 42%),
+    radial-gradient(circle at 10% 90%, rgba(48, 209, 88, 0.3) 0, transparent 38%),
+    linear-gradient(135deg, var(--lg-bg-1), var(--lg-bg-2) 55%, var(--lg-bg-3)) !important;
+  background-attachment: fixed !important;
+*/
+
+  color: var(--lg-text);
+  font-family: -apple-system, "SF Pro Text", "Inter", "Noto Sans", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Contenitori che di solito hanno uno sfondo pieno: li rendo trasparenti */
+.app-frame,
+.page-wrapper,
+.route-wrapper,
+.mat-drawer-container,
+.mat-sidenav-content,
+main,
+mat-sidenav-container {
+  background: transparent !important;
+  color: var(--lg-text);
+}
+
+/* ==========================================================
+   Superficie "vetro" riutilizzabile
+   ========================================================== */
+.mat-mdc-card,
+.mat-mdc-dialog-surface,
+.mat-mdc-menu-panel,
+.mat-mdc-select-panel,
+.mat-mdc-autocomplete-panel,
+.mat-mdc-snack-bar-container .mdc-snackbar__surface,
+.mat-mdc-tooltip .mdc-tooltip__surface,
+.mat-bottom-sheet-container,
+.mat-datepicker-content,
+.mat-mdc-tab-header,
+.global-error-alert,
+task,
+planner-day,
+.planner-day,
+.worklog .week,
+.mat-expansion-panel,
+.mat-mdc-list-base {
+  background: var(--lg-glass) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  border: 1px solid var(--lg-border-dim) !important;
+  box-shadow:
+    var(--lg-shadow),
+    inset 0 1px 0 var(--lg-highlight),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
+  color: var(--lg-text) !important;
+}
+
+/* ---------- Raggi di curvatura ---------- */
+.mat-mdc-card,
+.mat-mdc-dialog-surface,
+.mat-bottom-sheet-container,
+.mat-expansion-panel,
+planner-day,
+.planner-day {
+  border-radius: var(--lg-radius-lg) !important;
+}
+
+.mat-mdc-menu-panel,
+.mat-mdc-select-panel,
+.mat-mdc-autocomplete-panel,
+.mat-datepicker-content,
+task,
+.task-wrapper {
+  border-radius: var(--lg-radius-md) !important;
+}
+
+/* ==========================================================
+   Task: carte con riflesso e leggera animazione al hover
+   ========================================================== */
+task,
+.task-wrapper {
+  position: relative;
+  overflow: hidden;
+  margin-block: 4px;
+  transition: transform 0.35s var(--lg-ease), background 0.25s ease, box-shadow 0.35s var(--lg-ease);
+}
+
+/* riflesso diagonale sul vetro */
+task::before,
+.task-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0) 38%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: 0.6;
+}
+
+task:hover,
+.task-wrapper:hover {
+  background: var(--lg-glass-hover) !important;
+  transform: translateY(-1px) scale(1.003);
+}
+
+task.isDone,
+.task-wrapper.isDone {
+  opacity: 0.55;
+}
+
+/* Task in corso: alone accent */
+task.isCurrent,
+.task-wrapper.isCurrent {
+  box-shadow:
+    0 0 0 1.5px var(--lg-accent),
+    0 0 28px rgba(10, 132, 255, 0.35),
+    inset 0 1px 0 var(--lg-highlight) !important;
+}
+
+/* ==========================================================
+   Pulsanti
+   ========================================================== */
+.mat-mdc-button,
+.mat-mdc-outlined-button,
+.mat-mdc-unelevated-button,
+.mat-mdc-raised-button {
+  border-radius: 999px !important;
+  letter-spacing: 0.1px;
+  transition: transform 0.25s var(--lg-ease), background 0.25s ease;
+}
+
+.mat-mdc-raised-button,
+.mat-mdc-unelevated-button {
+  background: var(--lg-glass-strong) !important;
+  color: var(--lg-text) !important;
+  border: 1px solid var(--lg-border) !important;
+  box-shadow: inset 0 1px 0 var(--lg-highlight), 0 4px 14px rgba(0, 0, 0, 0.12) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.mat-mdc-raised-button.mat-primary,
+.mat-mdc-unelevated-button.mat-primary,
+.mat-mdc-raised-button.mat-accent,
+.mat-mdc-unelevated-button.mat-accent {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--lg-accent) 85%, white),
+    var(--lg-accent)
+  ) !important;
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.mat-mdc-button:active,
+.mat-mdc-raised-button:active,
+.mat-mdc-unelevated-button:active {
+  transform: scale(0.96);
+}
+
+/* FAB (pulsante aggiungi task) – bolla di vetro */
+.mat-mdc-fab,
+.mat-mdc-mini-fab {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.55),
+    color-mix(in srgb, var(--lg-accent) 70%, transparent)
+  ) !important;
+  color: #fff !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: 50% !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  box-shadow:
+    0 10px 28px rgba(10, 132, 255, 0.4),
+    inset 0 2px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -6px 12px rgba(255, 255, 255, 0.12) !important;
+  transition: transform 0.3s var(--lg-ease);
+}
+
+.mat-mdc-fab:hover,
+.mat-mdc-mini-fab:hover {
+  transform: scale(1.06);
+}
+
+/* ==========================================================
+   Campi di input
+   ========================================================== */
+.mat-mdc-form-field-flex,
+.mdc-text-field--filled,
+.mdc-text-field--outlined,
+input[type="text"],
+input[type="search"],
+input[type="number"],
+textarea {
+  background: var(--lg-glass) !important;
+  border-radius: var(--lg-radius-sm) !important;
+  color: var(--lg-text) !important;
+}
+
+.mdc-text-field--filled .mdc-line-ripple::before,
+.mdc-text-field--filled .mdc-line-ripple::after {
+  border-bottom-color: transparent !important;
+}
+
+.mat-mdc-form-field-focus-overlay {
+  background: transparent !important;
+}
+
+.mat-mdc-form-field .mdc-floating-label,
+.mat-mdc-form-field-hint,
+.mat-mdc-input-element::placeholder {
+  color: var(--lg-text-dim) !important;
+}
+
+/* ==========================================================
+   Checkbox, toggle, slider: tono iOS
+   ========================================================== */
+.mat-mdc-slide-toggle .mdc-switch__track {
+  border-radius: 999px !important;
+}
+
+.mat-mdc-slide-toggle.mat-mdc-slide-toggle-checked .mdc-switch__track::after {
+  background: #34c759 !important; /* verde iOS */
+}
+
+.mat-mdc-checkbox .mdc-checkbox__background {
+  border-radius: 50% !important;
+}
+
+/* ==========================================================
+   Tab, chip, menu
+   ========================================================== */
+.mat-mdc-tab-header {
+  border-radius: 999px !important;
+  margin: 4px;
+}
+
+.mat-mdc-tab .mdc-tab-indicator__content--underline {
+  border-color: var(--lg-accent) !important;
+  border-radius: 999px;
+}
+
+.mat-mdc-chip,
+.tag {
+  border-radius: 999px !important;
+  background: var(--lg-glass-strong) !important;
+  border: 1px solid var(--lg-border-dim) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.mat-mdc-menu-item:hover,
+.mat-mdc-option:hover,
+.mat-mdc-list-item:hover {
+  background: var(--lg-glass-hover) !important;
+}
+
+.mat-mdc-menu-item,
+.mat-mdc-option {
+  color: var(--lg-text) !important;
+}
+
+/* ==========================================================
+   Dialog: overlay sfocato come su iOS
+   ========================================================== */
+.cdk-overlay-dark-backdrop {
+  background: rgba(10, 15, 30, 0.25) !important;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* ==========================================================
+   Testi, icone e scrollbar
+   ========================================================== */
+h1, h2, h3, h4, h5, h6,
+.mat-mdc-card-title,
+.mat-mdc-dialog-title {
+  color: var(--lg-text) !important;
+  letter-spacing: -0.01em;
+}
+
+.mat-icon,
+.mat-mdc-icon-button {
+  color: var(--lg-text);
+}
+
+.mat-mdc-icon-button:hover {
+  background: var(--lg-glass-hover) !important;
+  border-radius: 50%;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--lg-glass-strong);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--lg-glass-hover);
+  background-clip: padding-box;
+}
+
+/* ==========================================================
+   Mobile (Android): meno blur per risparmiare batteria/GPU
+   ========================================================== */
+@media (max-width: 720px) {
+  :root {
+    --lg-blur: 14px;
+    --lg-radius-lg: 20px;
+  }
+
+  task:hover,
+  .task-wrapper:hover {
+    transform: none;
+  }
+}
+
+/* Rispetta chi disattiva le animazioni */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Fallback se il backdrop-filter non è supportato */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --lg-glass: rgba(255, 255, 255, 0.82);
+  }
+
+  body.isDarkTheme {
+    --lg-glass: rgba(30, 34, 52, 0.9);
+  }
+}
+
+
+/* ==========================================================
+   v2 – CORREZIONI
+   ========================================================== */
+
+/* ---------- Header: niente barra, niente pillola sul titolo ---------- */
+.mat-toolbar,
+.main-header,
+header,
+.page-title,
+.current-work-context-title,
+.current-work-context-title:hover,
+.current-work-context-title:focus,
+.current-work-context-title .mat-mdc-button-persistent-ripple,
+.current-work-context-title .mat-mdc-button-ripple,
+.current-work-context-title::before,
+.current-work-context-title::after {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  --mat-text-button-state-layer-color: transparent;
+}
+
+/* ---------- Pulsante ordina/filtra: evidenziato quando attivo ---------- */
+task-view-customizer :is(.isActive, .active, .is-active, .isCustomized, .is-customized),
+.mat-mdc-icon-button:is(.isActive, .isCustomized, .is-customized) {
+  background: color-mix(in srgb, var(--lg-accent) 28%, transparent) !important;
+  color: var(--lg-accent) !important;
+  border: 1px solid color-mix(in srgb, var(--lg-accent) 60%, transparent) !important;
+  border-radius: 50% !important;
+  box-shadow:
+    0 0 16px color-mix(in srgb, var(--lg-accent) 45%, transparent),
+    inset 0 1px 0 var(--lg-highlight) !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+task-view-customizer :is(.isActive, .active, .is-active, .isCustomized) .mat-icon {
+  color: var(--lg-accent) !important;
+}
+
+/* Sidebar: SOLO desktop. Su mobile resta quella originale, altrimenti non si apre. */
+@media (min-width: 768px) {
+/* ---------- Barra laterale: vetro con bordi arrotondati (non fluttuante) ---------- */
+magic-side-nav,
+.magic-side-nav,
+mat-sidenav,
+.mat-sidenav {
+  background: var(--lg-glass) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  border: none !important;
+  border-right: 1px solid var(--lg-border-dim) !important;
+  border-radius: 0 var(--lg-radius-lg) var(--lg-radius-lg) 0 !important;
+  box-shadow: inset -1px 0 0 var(--lg-highlight), 8px 0 32px rgba(0, 0, 0, 0.12) !important;
+  overflow: hidden;
+}
+
+.mat-drawer-inner-container,
+magic-side-nav nav,
+magic-side-nav .nav-list {
+  background: transparent !important;
+}
+
+/* voci della sidebar */
+magic-side-nav :is(a, button, .nav-link, .nav-item, .mat-mdc-list-item) {
+  border-radius: var(--lg-radius-md) !important;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+magic-side-nav :is(a, button, .nav-link, .nav-item, .mat-mdc-list-item):hover {
+  background: var(--lg-glass) !important;
+}
+
+/* voce attiva = pastiglia di liquid glass */
+magic-side-nav :is(.active, .isActive, .is-active, .mdc-list-item--activated, [aria-current="page"]) {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.06)),
+    var(--lg-glass-strong) !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: var(--lg-radius-md) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(190%);
+  backdrop-filter: blur(14px) saturate(190%);
+  box-shadow:
+    inset 0 1px 0 var(--lg-highlight),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 4px 16px rgba(0, 0, 0, 0.18) !important;
+  color: var(--lg-text) !important;
+}
+
+}
+
+/* ---------- Task: elimina i blur annidati (causavano i rettangoli) ---------- */
+.task-wrapper,
+.task-list-inner > * {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+task:hover,
+.task-wrapper:hover {
+  transform: none !important;
+}
+
+/* ---------- Pianifica (calendario / schedule) ---------- */
+schedule,
+schedule-week,
+.schedule-container,
+.grid-container,
+.week-grid,
+.schedule-wrapper {
+  background: transparent !important;
+  color: var(--lg-text) !important;
+}
+
+/* linee della griglia sottili e luminose */
+schedule :is(.row, .col, .day-header, .time-label, .hour-line, .grid-line, .week-end),
+.grid-container :is(.row, .col) {
+  border-color: var(--lg-border-dim) !important;
+  background-color: transparent !important;
+}
+
+/* eventi e task nel calendario */
+.schedule-event {
+  background: var(--lg-glass-strong) !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: var(--lg-radius-sm) !important;
+  color: var(--lg-text) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: inset 0 1px 0 var(--lg-highlight), 0 4px 14px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* riga "adesso" */
+schedule :is(.now-line, .current-time, .now) {
+  background: var(--lg-accent) !important;
+  box-shadow: 0 0 12px var(--lg-accent);
+}
+
+/* calendari a comparsa (date picker) */
+.mat-calendar-body-selected {
+  background: var(--lg-accent) !important;
+  color: #fff !important;
+}
+.mat-calendar-body-today:not(.mat-calendar-body-selected) {
+  border-color: var(--lg-accent) !important;
+}
+
+
+/* ==========================================================
+   v3 – TOKEN DEL TEMA (richiesti da Super Productivity)
+   Il tema li definisce per chiaro e scuro, così l'app usa
+   superfici in vetro ovunque (impostazioni, calendario, ecc.)
+   ========================================================== */
+body.isDarkTheme {
+  --surface-0: rgba(255, 255, 255, 0.04) !important;
+  --surface-1: rgba(255, 255, 255, 0.08) !important;
+  --surface-2: rgba(255, 255, 255, 0.13) !important;
+  --surface-3: rgba(255, 255, 255, 0.18) !important;
+  --surface-4: rgba(255, 255, 255, 0.24) !important;
+  --ink: rgba(255, 255, 255, 0.94) !important;
+  --ink-2: rgba(255, 255, 255, 0.72);
+  --ink-muted: rgba(255, 255, 255, 0.55);
+  --ink-on-channel: #ffffff !important;
+  --line: rgba(255, 255, 255, 0.14);
+  --lg-snack: rgba(28, 32, 50, 0.94);
+}
+
+body.isLightTheme,
+body:not(.isDarkTheme) {
+  --surface-0: rgba(255, 255, 255, 0.30) !important;
+  --surface-1: rgba(255, 255, 255, 0.45) !important;
+  --surface-2: rgba(255, 255, 255, 0.60) !important;
+  --surface-3: rgba(255, 255, 255, 0.75) !important;
+  --surface-4: rgba(255, 255, 255, 0.88) !important;
+  --ink: rgba(20, 24, 38, 0.92) !important;
+  --ink-2: rgba(20, 24, 38, 0.72);
+  --ink-muted: rgba(20, 24, 38, 0.55);
+  --ink-on-channel: #ffffff !important;
+  --line: rgba(20, 24, 38, 0.14);
+  --lg-snack: rgba(255, 255, 255, 0.95);
+}
+
+/* variabili "storiche" dell'app per card e righe */
+body {
+  --card-bg: var(--lg-glass);
+  --bg-lighter: var(--lg-glass);
+  --bg-slightly-lighter: var(--lg-glass-strong);
+  --task-c-bg: var(--lg-glass);
+  --task-c-bg-done: var(--lg-glass);
+}
+
+/* ---------- Task: tutta la riga è vetro uniforme (niente dissolvenza) ---------- */
+task::before,
+.task-wrapper::before {
+  display: none !important;
+}
+
+task {
+  background: var(--lg-glass) !important;
+  border-radius: var(--lg-radius-md) !important;
+  overflow: hidden;
+}
+
+task :is(.inner-wrapper, .box, .first-line, .second-line, .additional-info, .task-side, .right) {
+  background: transparent !important;
+}
+
+/* ---------- Impostazioni: sezioni, campi e liste in vetro ---------- */
+:is(config-section, .config-section, collapsible, .collapsible, .mat-expansion-panel, config-form) {
+  background: var(--lg-glass) !important;
+  border: 1px solid var(--lg-border-dim) !important;
+  border-radius: var(--lg-radius-lg) !important;
+  box-shadow: var(--lg-shadow), inset 0 1px 0 var(--lg-highlight) !important;
+  color: var(--lg-text) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+}
+
+/* righe interne (es. Pianificatore, Programma): più leggere, senza blur annidato */
+:is(config-section, .config-section, collapsible, .mat-expansion-panel) :is(.mat-mdc-card, .mat-mdc-list-item, .setting-item, .feature-toggle, .mat-mdc-list-base) {
+  background: var(--lg-glass) !important;
+  border: 1px solid var(--lg-border-dim) !important;
+  border-radius: var(--lg-radius-md) !important;
+  box-shadow: inset 0 1px 0 var(--lg-highlight) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* campi: un solo riquadro (prima si vedeva un rettangolo dentro l'altro) */
+.mat-mdc-text-field-wrapper,
+.mat-mdc-form-field-flex,
+.mat-mdc-select,
+.mat-mdc-form-field-infix {
+  background: transparent !important;
+}
+
+.mdc-text-field--outlined,
+.mat-mdc-form-field .mdc-text-field {
+  background: var(--lg-glass) !important;
+  border-radius: var(--lg-radius-sm) !important;
+}
+
+.mdc-notched-outline__leading,
+.mdc-notched-outline__notch,
+.mdc-notched-outline__trailing {
+  border-color: var(--lg-border-dim) !important;
+}
+
+/* ---------- Pianifica: mese in liquid glass ---------- */
+schedule-month,
+schedule-month-view,
+.month-view,
+.month-grid {
+  background: transparent !important;
+}
+
+:is(schedule-month, schedule-month-view, .month-view, .month-grid)
+  :is(.day, .day-cell, .cell, .month-day, [class*="day-cell"], [class*="month-day"]):not([class*="today"]) {
+  background: var(--lg-glass) !important;
+  border: 1px solid var(--lg-border-dim) !important;
+  box-shadow: inset 0 1px 0 var(--lg-highlight);
+}
+
+:is(schedule-month, schedule-month-view, .month-view, .month-grid)
+  :is([class*="other-month"], [class*="outside"], .disabled) {
+  opacity: 0.45;
+}
+
+/* intestazione giorni (lun, mar, ...) */
+:is(schedule-month, schedule-month-view, .month-view, .month-grid, schedule-week)
+  :is(.week-day-header, .day-header, .weekday, [class*="header"]) {
+  background: var(--lg-glass-strong) !important;
+  color: var(--lg-text) !important;
+  border-color: var(--lg-border-dim) !important;
+}
+
+/* interruttore vista (giorno/settimana/mese) a pillola */
+.mat-button-toggle-group {
+  background: var(--lg-glass) !important;
+  border: 1px solid var(--lg-border-dim) !important;
+  border-radius: 999px !important;
+  overflow: hidden;
+}
+
+.mat-button-toggle-checked {
+  background: color-mix(in srgb, var(--lg-accent) 75%, transparent) !important;
+  color: #fff !important;
+}
+
+/* ---------- Notifiche (snackbar) e popup: leggibili, anche su Android ---------- */
+.mat-mdc-snack-bar-container .mdc-snackbar__surface {
+  background: var(--lg-snack) !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: var(--lg-radius-md) !important;
+}
+
+.mat-mdc-snack-bar-container .mdc-snackbar__label,
+.mat-mdc-snack-bar-container .mat-mdc-snack-bar-label {
+  color: var(--lg-text) !important;
+}
+
+.mat-mdc-menu-panel,
+.mat-mdc-select-panel,
+.mat-mdc-dialog-surface,
+.mat-bottom-sheet-container {
+  background: var(--lg-snack) !important;
+}
+
+/* Android: popup meno trasparenti, perché il blur dietro agli overlay può non vedersi */
+@media (max-width: 767px) {
+  .mat-mdc-menu-panel,
+  .mat-mdc-select-panel,
+  .mat-mdc-dialog-surface,
+  .mat-bottom-sheet-container,
+  .mat-mdc-snack-bar-container .mdc-snackbar__surface {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+
+/* ==========================================================
+   v4 – altri token, task e pannello dettagli
+   ========================================================== */
+
+/* ---------- Token aggiuntivi richiesti dall'app ---------- */
+body.isDarkTheme {
+  --ink-strong: #ffffff !important;
+  --ink-faint: rgba(255, 255, 255, 0.38);
+  --separator: rgba(255, 255, 255, 0.14) !important;
+  --divider: rgba(255, 255, 255, 0.14) !important;
+  --scrim: rgba(8, 12, 26, 0.40) !important;
+  --scrim-strong: rgba(8, 12, 26, 0.65);
+  --hover: rgba(255, 255, 255, 0.10);
+  --pressed: rgba(255, 255, 255, 0.16);
+  --focus-ring: #409cff;
+}
+
+body.isLightTheme,
+body:not(.isDarkTheme) {
+  --ink-strong: #0b0e1a !important;
+  --ink-faint: rgba(20, 24, 38, 0.38);
+  --separator: rgba(20, 24, 38, 0.14) !important;
+  --divider: rgba(20, 24, 38, 0.14) !important;
+  --scrim: rgba(20, 30, 60, 0.30) !important;
+  --scrim-strong: rgba(20, 30, 60, 0.55);
+  --hover: rgba(20, 24, 38, 0.07);
+  --pressed: rgba(20, 24, 38, 0.12);
+  --focus-ring: #0a84ff;
+}
+
+/* variabili storiche con specificità alta (prima l'app le sovrascriveva) */
+body.isDarkTheme,
+body.isLightTheme,
+body:not(.isDarkTheme) {
+  --card-bg: var(--lg-glass) !important;
+  --bg-lighter: var(--lg-glass) !important;
+  --bg-slightly-lighter: var(--lg-glass-strong) !important;
+  --bg-lightest: var(--lg-glass-strong) !important;
+  --task-c-bg: var(--lg-glass) !important;
+  --task-c-bg-done: var(--lg-glass) !important;
+}
+
+/* ---------- Task: il vetro sta sul contenitore della riga ---------- */
+task {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  overflow: visible;
+}
+
+.task-wrapper {
+  background: var(--lg-glass) !important;
+  border: 1px solid var(--lg-border-dim) !important;
+  border-radius: var(--lg-radius-md) !important;
+  box-shadow: var(--lg-shadow), inset 0 1px 0 var(--lg-highlight) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) !important;
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) !important;
+  margin-block: 4px;
+}
+
+.task-wrapper:hover {
+  background: var(--lg-glass-hover) !important;
+}
+
+.task-wrapper.isDone,
+task.isDone .task-wrapper {
+  opacity: 0.55;
+}
+
+/* righe annidate (sottotask): niente blur dentro il blur */
+.task-wrapper .task-wrapper {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ---------- Pannello dettagli del task: voci in vetro ---------- */
+:is(task-detail-panel, .task-detail-panel, task-detail-item, .task-detail-item,
+    [class*="detail-item"], [class*="additional-info-item"], [class*="detail-panel"] .mat-mdc-card) {
+  background: var(--lg-glass) !important;
+  border: 1px solid var(--lg-border-dim) !important;
+  border-radius: var(--lg-radius-md) !important;
+  box-shadow: inset 0 1px 0 var(--lg-highlight) !important;
+  color: var(--lg-text) !important;
+}
+
+/* il pannello contenitore resta trasparente, così non c'è doppio fondo */
+task-detail-panel,
+.task-detail-panel {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* chip etichetta nel pannello */
+:is(task-detail-panel, .task-detail-panel) :is(.mat-mdc-chip, .tag, tag) {
+  background: var(--lg-glass-strong) !important;
+  border-radius: 999px !important;
+}
+
+
+/* ==========================================================
+   v5 – ripristino task + pannello dettagli senza doppi riquadri
+   ========================================================== */
+
+/* ---------- Task: il vetro sta sull'elemento <task> (come nella v3) ---------- */
+task {
+  background: var(--lg-glass) !important;
+  border: 1px solid var(--lg-border-dim) !important;
+  border-radius: var(--lg-radius-md) !important;
+  box-shadow: var(--lg-shadow), inset 0 1px 0 var(--lg-highlight) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) !important;
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) !important;
+  overflow: hidden;
+  margin-block: 4px;
+}
+
+task:hover {
+  background: var(--lg-glass-hover) !important;
+}
+
+task.isDone {
+  opacity: 0.55;
+}
+
+/* contenitore interno e sottotask: nessun fondo e nessun blur annidato */
+.task-wrapper,
+task task {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  margin-block: 0;
+}
+
+task.isCurrent {
+  box-shadow:
+    0 0 0 1.5px var(--lg-accent),
+    0 0 28px rgba(10, 132, 255, 0.35),
+    inset 0 1px 0 var(--lg-highlight) !important;
+}
+
+/* ---------- Pannello dettagli: UN solo riquadro in vetro per voce ---------- */
+:is(task-detail-item, .task-detail-item) {
+  background: var(--lg-glass) !important;
+  border: 1px solid var(--lg-border-dim) !important;
+  border-radius: var(--lg-radius-md) !important;
+  box-shadow: inset 0 1px 0 var(--lg-highlight) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  margin-block: 6px;
+  overflow: hidden;
+}
+
+/* tutto ciò che sta dentro la voce perde fondo, bordo e ombra
+   (era il secondo riquadro grigio) */
+:is(task-detail-item, .task-detail-item)
+  :is(div, section, button, mat-card, mat-expansion-panel, collapsible, .mat-expansion-panel, .mat-mdc-card, .mat-mdc-list-item):not(.mat-mdc-chip):not([class*="tag"]):not(.mat-icon) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* pannello contenitore: trasparente */
+:is(task-detail-panel, .task-detail-panel) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* chip dell'etichetta rimane una pillola */
+:is(task-detail-item, .task-detail-item) :is(.mat-mdc-chip, [class*="tag"]) {
+  background: var(--lg-glass-strong) !important;
+  border-radius: 999px !important;
+}
+
+
+/* ==========================================================
+   v6 – barra "nuovo task" più solida + task sempre in vetro
+   ========================================================== */
+
+/* ---------- Barra di creazione task: vetro quasi opaco e leggibile ---------- */
+:is(add-task-bar, .add-task-bar, .add-task-bar-panel, .global-add-task-bar) {
+  background: var(--lg-snack) !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: var(--lg-radius-lg) !important;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35), inset 0 1px 0 var(--lg-highlight) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(var(--lg-saturate)) !important;
+  backdrop-filter: blur(28px) saturate(var(--lg-saturate)) !important;
+  color: var(--lg-text) !important;
+}
+
+/* niente secondo fondo dentro la barra, tranne il campo di testo */
+:is(add-task-bar, .add-task-bar, .global-add-task-bar) :is(div, section, form, .controls, .mat-mdc-form-field, .mat-mdc-text-field-wrapper) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+:is(add-task-bar, .add-task-bar, .global-add-task-bar) input {
+  background: var(--lg-glass) !important;
+  border-radius: var(--lg-radius-sm) !important;
+}
+
+/* ---------- Task: stesso vetro in tutte le viste ---------- */
+:is(task, planner-task, .planner-task, .schedule-task) {
+  background: var(--lg-glass) !important;
+  border: 1px solid var(--lg-border-dim) !important;
+  border-radius: var(--lg-radius-md) !important;
+  box-shadow: var(--lg-shadow), inset 0 1px 0 var(--lg-highlight) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) !important;
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) !important;
+  transform: translateZ(0); /* forza il livello GPU: evita righe che a volte restano senza vetro */
+}
+
+/* nessun vetro doppio quando un task è dentro un altro (sottotask) */
+:is(task, planner-task) :is(task, planner-task) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================
+   v1.4 – schermata di avvio originale + ottimizzazione Android
+   ========================================================== */
+
+/* Super Productivity usa queste variabili per la schermata iniziale.
+   Le ridefinisco solo su #app-splash: il resto dell'app resta Liquid Glass. */
+#app-splash {
+  --sp-bg: #131314 !important;
+  --sp-fg: #e6e6e6 !important;
+  --sp-backdrop: none !important;
+  background: var(--sp-bg) !important;
+  color: var(--sp-fg) !important;
+}
+
+/* Anche nella fase mobile in cui il contenuto viene scoperto sotto lo splash. */
+#app-splash.is-shell-shown .app-loading {
+  --sp-bg: #131314 !important;
+  --sp-fg: #e6e6e6 !important;
+  --sp-backdrop: none !important;
+  background: var(--sp-bg) !important;
+  color: var(--sp-fg) !important;
+}
+
+#app-splash .app-loading .logo path {
+  fill: #e6e6e6 !important;
+}
+
+/* Android / viewport mobile:
+   niente backdrop blur sulle superfici che scorrono o vengono ridisegnate
+   spesso; niente livello GPU forzato per ogni task. */
+@media (max-width: 767px) {
+  task,
+  planner-task,
+  .planner-task,
+  .schedule-task,
+  .task-wrapper,
+  .mat-mdc-card,
+  .mat-expansion-panel,
+  planner-day,
+  .planner-day,
+  .schedule-event,
+  .mat-datepicker-content,
+  .mat-mdc-tab-header,
+  .mat-mdc-tooltip .mdc-tooltip__surface,
+  .global-error-alert,
+  .worklog .week,
+  .mat-mdc-list-base,
+  :is(config-section, .config-section, collapsible, .collapsible, config-form),
+  .mat-mdc-raised-button,
+  .mat-mdc-unelevated-button,
+  .mat-mdc-fab,
+  .mat-mdc-mini-fab,
+  .mat-mdc-chip,
+  .tag {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  :is(task, planner-task, .planner-task, .schedule-task) {
+    background: var(--lg-glass-strong) !important;
+    box-shadow: inset 0 1px 0 var(--lg-highlight) !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  /* Evita ombre ampie ripetute nelle liste lunghe. */
+  :is(.mat-mdc-card, .mat-expansion-panel, planner-day, .planner-day, .schedule-event) {
+    box-shadow: inset 0 1px 0 var(--lg-highlight) !important;
+  }
+}
