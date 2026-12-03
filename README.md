@@ -9,4 +9,4 @@ A simple **Liquid Glass** CSS theme for **Super Productivity**.
 
 I HOPE YOU LIKE IT!! :)
 
-![Uploading immagine.png…]()
+<img width="1920" height="1080" alt="immagine" src="https://github.com/user-attachments/assets/173e0114-2729-4d40-9741-ed1a10ca53fc" />
