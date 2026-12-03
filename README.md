@@ -8,3 +8,5 @@ A simple **Liquid Glass** CSS theme for **Super Productivity**.
 3. Go to **Settings → General → Appearance → Theme** and install/select the `.css` file.
 
 I HOPE YOU LIKE IT!! :)
+
+![Uploading immagine.png…]()
