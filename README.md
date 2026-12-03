@@ -1,6 +1,6 @@
 # Liquid Glass for Super Productivity
 
-A simple **Liquid Glass** CSS theme for **Super Productivity**.
+A **Liquid Glass** CSS theme for **Super Productivity**.
 
 ## How to use
 1. Download or copy the `.css` file from this repository.
